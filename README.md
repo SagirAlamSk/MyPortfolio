@@ -1,6 +1,10 @@
 # Sagir Alam Sk — Portfolio
 
-A simple static website: plain HTML, CSS and a little JavaScript. No build step, no dependencies.
+A simple static website built with HTML, CSS and JavaScript. No framework or build step required.
+
+**Live Website:** https://myportfolio-psi-olive-28.vercel.app
+
+## Project Structure
 
 ```
 index.html   the content (text, links, sections)
@@ -12,11 +16,11 @@ script.js    mobile menu, active nav link, footer year
 
 Double-click `index.html`, or from this folder run:
 
-```
+```bash
 python3 -m http.server 8000
 ```
 
-then open http://localhost:8000.
+Then open http://localhost:8000.
 
 ## How to change things
 
@@ -38,20 +42,19 @@ Only mark a project `Completed` once it really is.
 
 **Hero side column** — the small Studying / Campus / Currently / Exploring list is the `<aside class="hero-meta">` block in `index.html`. Update "Currently" as your learning changes.
 
-## Deploy with GitHub + Vercel
+## Deployment
 
-1. Create a new repository on github.com (for example `portfolio`).
-2. Upload these files, or from this folder run:
-   ```
-   git init
-   git add .
-   git commit -m "Initial portfolio"
-   git branch -M main
-   git remote add origin https://github.com/SagirAlamSk/portfolio.git
-   git push -u origin main
-   ```
-3. Go to vercel.com, sign in with GitHub, click **Add New → Project**, and import the repository.
-4. Leave every setting as default (Framework: *Other*, no build command) and click **Deploy**.
-5. Vercel gives you a URL. Every future `git push` redeploys automatically.
+This portfolio is deployed on Vercel and connected to this GitHub repository.
 
-Optional: add your live URL to your GitHub profile and LinkedIn.
+- **Live website:** https://myportfolio-psi-olive-28.vercel.app
+- **GitHub repository:** https://github.com/SagirAlamSk/MyPortfolio
+
+Vercel automatically creates a new deployment when changes are pushed to the connected production branch. To update the live website:
+
+```bash
+git add .
+git commit -m "Update portfolio"
+git push
+```
+
+You can manage the project and its deployments from the Vercel dashboard.
