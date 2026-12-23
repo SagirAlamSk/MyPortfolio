@@ -573,33 +573,34 @@ body { font-size: 1rem; line-height: 1.7; }
 .note { font-size: .88rem; margin-bottom: 2rem; }
 
 /* Projects read as a considered portfolio, not a long plain list. */
-.project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.project {
-  height: 100%; padding: 1.55rem;
-  border: 1px solid var(--line); border-top: 2px solid var(--accent);
-  background: color-mix(in srgb, var(--bg) 92%, var(--text) 8%);
-  transition: transform .2s ease, border-color .2s ease;
+/* Projects metadata layout: keep every label above its description.
+   This prevents the old side-by-side dt/dd rule from squeezing text
+   into narrow columns inside the project cards. */
+.project-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.3rem;
+  margin-top: 1.4rem;
 }
-.project:hover { transform: translateY(-3px); border-color: var(--accent); }
-.project-head { align-items: flex-start; margin-bottom: .7rem; }
-.project h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: -.025em; }
-.status {
-  flex: 0 0 auto; padding: .2rem .5rem; border: 1px solid var(--line);
-  border-radius: 2px; color: var(--muted); font-size: .59rem;
-  letter-spacing: .09em; text-transform: uppercase;
-}
-.project > p { color: var(--muted); font-size: .88rem; line-height: 1.7; }
-.project-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1.3rem; margin-top: 1.4rem; }
 .project-meta > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.project-meta dt,
+.project-meta dd {
   display: block;
   min-width: 0;
-  padding-top: .7rem;
-  border-top: 1px solid var(--line);
+  max-width: 100%;
 }
-.project-meta dt { color: var(--accent); font-family: var(--mono); text-transform: uppercase; }
-.project-meta dd { margin-top: .25rem; font-size: .78rem; line-height: 1.6; color: var(--muted); }
-.project-meta a { color: var(--text); text-decoration-color: var(--accent); text-underline-offset: 3px; }
-.project-meta a:hover { color: var(--accent); }
+.project-meta dd {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+@media (max-width: 760px) {
+  .project-meta { grid-template-columns: 1fr; }
+}
 
 .learning-list { border-top: 1px solid var(--line); }
 .learning-row {
