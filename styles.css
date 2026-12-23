@@ -590,7 +590,12 @@ body { font-size: 1rem; line-height: 1.7; }
 }
 .project > p { color: var(--muted); font-size: .88rem; line-height: 1.7; }
 .project-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1.3rem; margin-top: 1.4rem; }
-.project-meta > div { padding-top: .7rem; border-top: 1px solid var(--line); }
+.project-meta > div {
+  display: block;
+  min-width: 0;
+  padding-top: .7rem;
+  border-top: 1px solid var(--line);
+}
 .project-meta dt { color: var(--accent); font-family: var(--mono); text-transform: uppercase; }
 .project-meta dd { margin-top: .25rem; font-size: .78rem; line-height: 1.6; color: var(--muted); }
 .project-meta a { color: var(--text); text-decoration-color: var(--accent); text-underline-offset: 3px; }
